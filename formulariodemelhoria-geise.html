@@ -1,0 +1,814 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Formulário de Onboarding — Geise Melo Advocacia</title>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400;1,600&family=Montserrat:wght@300;400;500;600;700&display=swap" rel="stylesheet"/>
+  <style>
+    :root {
+      --rose:       #f2c4bc;
+      --rose-light: #fdf0ee;
+      --rose-pale:  #fdf8f7;
+      --rose-mid:   #e8a89e;
+      --rose-dark:  #c07870;
+      --black:      #1a1010;
+      --black-soft: #2d2020;
+      --white:      #ffffff;
+      --gray-text:  #7a6565;
+      --gray-line:  #ead8d4;
+      --success:    #6aaa8a;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'Montserrat', sans-serif;
+      background: var(--rose-pale);
+      color: var(--black);
+      min-height: 100vh;
+      padding: 0 0 4rem;
+    }
+
+    /* ── HEADER ── */
+    .page-header {
+      background: var(--black);
+      padding: 2.8rem 2rem 2.4rem;
+      text-align: center;
+      position: relative;
+      overflow: hidden;
+    }
+    .page-header::before {
+      content: '';
+      position: absolute;
+      top: -60px; left: 50%;
+      transform: translateX(-50%);
+      width: 500px; height: 200px;
+      background: radial-gradient(ellipse, var(--rose-dark) 0%, transparent 70%);
+      opacity: 0.25;
+      pointer-events: none;
+    }
+    .header-eyebrow {
+      font-size: 0.62rem; font-weight: 700;
+      letter-spacing: 0.28em; text-transform: uppercase;
+      color: var(--rose); margin-bottom: 0.7rem;
+    }
+    .header-title {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(1.8rem, 4vw, 2.8rem);
+      font-weight: 600; color: var(--white);
+      line-height: 1.2; margin-bottom: 0.8rem;
+    }
+    .header-title span { color: var(--rose); font-style: italic; }
+    .header-sub {
+      font-size: 0.82rem; font-weight: 300;
+      color: rgba(255,255,255,0.6);
+      max-width: 520px; margin: 0 auto; line-height: 1.75;
+    }
+    .header-divider {
+      width: 48px; height: 1px; background: var(--rose-dark);
+      margin: 1.2rem auto 0;
+    }
+
+    /* ── PROGRESS BAR ── */
+    .progress-wrap {
+      background: var(--white);
+      border-bottom: 1px solid var(--gray-line);
+      padding: 1rem 2rem;
+      position: sticky; top: 0; z-index: 100;
+    }
+    .progress-inner { max-width: 760px; margin: 0 auto; }
+    .progress-steps {
+      display: flex; align-items: center; justify-content: space-between;
+      gap: 0.5rem;
+    }
+    .step-item {
+      display: flex; flex-direction: column; align-items: center;
+      gap: 0.4rem; flex: 1; cursor: pointer;
+    }
+    .step-dot {
+      width: 30px; height: 30px; border-radius: 50%;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 0.7rem; font-weight: 700;
+      background: var(--gray-line); color: var(--gray-text);
+      border: 2px solid var(--gray-line);
+      transition: all 0.3s;
+    }
+    .step-dot.active { background: var(--rose-dark); color: var(--white); border-color: var(--rose-dark); }
+    .step-dot.done { background: var(--success); color: var(--white); border-color: var(--success); }
+    .step-dot.done::after { content: '✓'; }
+    .step-dot.done span { display: none; }
+    .step-label {
+      font-size: 0.6rem; font-weight: 600; letter-spacing: 0.1em;
+      text-transform: uppercase; color: var(--gray-text);
+      text-align: center; white-space: nowrap;
+    }
+    .step-label.active { color: var(--rose-dark); }
+    .step-line {
+      flex: 1; height: 1px; background: var(--gray-line);
+      margin-bottom: 18px; transition: background 0.3s;
+    }
+    .step-line.done { background: var(--success); }
+
+    /* ── FORM WRAPPER ── */
+    .form-wrapper {
+      max-width: 760px; margin: 2.5rem auto 0;
+      padding: 0 1.5rem;
+    }
+
+    /* ── SECTION CARDS ── */
+    .form-section {
+      background: var(--white);
+      border-radius: 8px;
+      border: 1px solid var(--gray-line);
+      padding: 2.5rem;
+      margin-bottom: 1.5rem;
+      display: none;
+      animation: slideIn 0.4s ease both;
+    }
+    .form-section.active { display: block; }
+    @keyframes slideIn {
+      from { opacity: 0; transform: translateY(16px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+
+    .section-header {
+      display: flex; align-items: flex-start; gap: 1rem;
+      margin-bottom: 2rem;
+      padding-bottom: 1.4rem;
+      border-bottom: 1px solid var(--rose-light);
+    }
+    .section-icon {
+      width: 48px; height: 48px; flex-shrink: 0;
+      background: var(--rose-light); border-radius: 6px;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 1.25rem;
+    }
+    .section-meta .section-num {
+      font-size: 0.6rem; font-weight: 700; letter-spacing: 0.2em;
+      text-transform: uppercase; color: var(--rose-dark); margin-bottom: 0.2rem;
+    }
+    .section-meta h2 {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.4rem; font-weight: 600; color: var(--black);
+      line-height: 1.2;
+    }
+    .section-meta p {
+      font-size: 0.78rem; color: var(--gray-text);
+      margin-top: 0.25rem; line-height: 1.6;
+    }
+
+    /* ── FIELD GROUPS ── */
+    .fields-grid { display: grid; gap: 1.2rem; }
+    .fields-grid.cols-2 { grid-template-columns: 1fr 1fr; }
+    .fields-grid.cols-3 { grid-template-columns: 1fr 1fr 1fr; }
+
+    .field { display: flex; flex-direction: column; gap: 0.45rem; }
+    .field-full { grid-column: 1 / -1; }
+
+    label {
+      font-size: 0.65rem; font-weight: 700;
+      letter-spacing: 0.14em; text-transform: uppercase;
+      color: var(--black);
+    }
+    .label-hint {
+      font-weight: 400; text-transform: none;
+      letter-spacing: 0; font-size: 0.65rem;
+      color: var(--gray-text);
+    }
+
+    input[type="text"],
+    input[type="email"],
+    input[type="tel"],
+    input[type="url"],
+    select,
+    textarea {
+      width: 100%;
+      padding: 0.78rem 1rem;
+      border: 1.5px solid var(--gray-line);
+      border-radius: 4px;
+      font-family: 'Montserrat', sans-serif;
+      font-size: 0.87rem;
+      color: var(--black);
+      background: #fdfafa;
+      outline: none;
+      transition: border-color 0.2s, box-shadow 0.2s;
+    }
+    input::placeholder, textarea::placeholder { color: #c4acaa; }
+    input:focus, select:focus, textarea:focus {
+      border-color: var(--rose-dark);
+      box-shadow: 0 0 0 3px rgba(192,120,112,0.1);
+      background: var(--white);
+    }
+    select { cursor: pointer; appearance: none;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1l5 5 5-5' stroke='%23c07870' stroke-width='1.5' fill='none' stroke-linecap='round'/%3E%3C/svg%3E");
+      background-repeat: no-repeat; background-position: right 1rem center;
+      padding-right: 2.5rem;
+    }
+    textarea { resize: vertical; min-height: 100px; }
+
+    /* ── UPLOAD FIELD ── */
+    .upload-area {
+      border: 2px dashed var(--rose-mid);
+      border-radius: 6px;
+      padding: 2rem 1.5rem;
+      text-align: center;
+      background: var(--rose-light);
+      cursor: pointer;
+      transition: background 0.2s, border-color 0.2s;
+      position: relative;
+    }
+    .upload-area:hover { background: #f9e4e0; border-color: var(--rose-dark); }
+    .upload-area input[type="file"] {
+      position: absolute; inset: 0; opacity: 0; cursor: pointer;
+      width: 100%; height: 100%; border: none; padding: 0;
+    }
+    .upload-icon { font-size: 1.8rem; margin-bottom: 0.6rem; }
+    .upload-title { font-size: 0.85rem; font-weight: 600; color: var(--black); margin-bottom: 0.25rem; }
+    .upload-hint { font-size: 0.75rem; color: var(--gray-text); }
+    .upload-preview {
+      margin-top: 0.8rem;
+      display: none;
+      align-items: center;
+      gap: 0.7rem;
+      background: var(--white);
+      border: 1px solid var(--gray-line);
+      border-radius: 4px;
+      padding: 0.6rem 0.9rem;
+      font-size: 0.78rem;
+      color: var(--gray-text);
+    }
+    .upload-preview.show { display: flex; }
+    .upload-preview img {
+      width: 44px; height: 44px; object-fit: cover;
+      border-radius: 3px; flex-shrink: 0;
+    }
+
+    /* ── SPECIALTY TAGS ── */
+    .tags-wrap { display: flex; flex-wrap: wrap; gap: 0.5rem; }
+    .tag-check { display: none; }
+    .tag-label {
+      display: inline-flex; align-items: center; gap: 0.4rem;
+      padding: 0.45rem 0.9rem;
+      border: 1.5px solid var(--gray-line);
+      border-radius: 20px;
+      font-size: 0.75rem; font-weight: 600;
+      color: var(--gray-text);
+      cursor: pointer;
+      transition: all 0.2s;
+      user-select: none;
+    }
+    .tag-check:checked + .tag-label {
+      background: var(--rose-dark); color: var(--white);
+      border-color: var(--rose-dark);
+    }
+    .tag-label:hover { border-color: var(--rose-dark); color: var(--rose-dark); }
+
+    /* ── SOCIAL ROW ── */
+    .social-row {
+      display: flex; align-items: center; gap: 0.7rem;
+    }
+    .social-icon {
+      width: 40px; height: 40px; flex-shrink: 0;
+      background: var(--rose-light); border-radius: 4px;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 1rem; color: var(--rose-dark);
+    }
+
+    /* ── TEXTAREA BIO ── */
+    textarea.bio { min-height: 140px; }
+
+    /* ── CHAR COUNTER ── */
+    .char-wrap { position: relative; }
+    .char-count {
+      position: absolute; bottom: 10px; right: 10px;
+      font-size: 0.65rem; color: var(--gray-text); pointer-events: none;
+    }
+
+    /* ── NAVIGATION BUTTONS ── */
+    .nav-buttons {
+      display: flex; justify-content: space-between; align-items: center;
+      margin-top: 2rem; padding-top: 1.5rem;
+      border-top: 1px solid var(--rose-light);
+    }
+    .btn-prev, .btn-next, .btn-finish {
+      display: inline-flex; align-items: center; gap: 0.5rem;
+      padding: 0.85rem 1.8rem;
+      border-radius: 4px; border: none; cursor: pointer;
+      font-family: 'Montserrat', sans-serif;
+      font-size: 0.72rem; font-weight: 700; letter-spacing: 0.15em;
+      text-transform: uppercase; transition: all 0.2s;
+    }
+    .btn-prev {
+      background: transparent; color: var(--gray-text);
+      border: 1.5px solid var(--gray-line);
+    }
+    .btn-prev:hover { border-color: var(--rose-dark); color: var(--rose-dark); }
+    .btn-next {
+      background: var(--black); color: var(--white);
+    }
+    .btn-next:hover { background: var(--rose-dark); transform: translateX(2px); }
+    .btn-finish {
+      background: var(--rose-dark); color: var(--white);
+    }
+    .btn-finish:hover { background: #a86058; }
+    .step-counter {
+      font-size: 0.7rem; color: var(--gray-text); letter-spacing: 0.08em;
+    }
+
+    /* ── SUCCESS SCREEN ── */
+    #success-screen {
+      display: none;
+      text-align: center;
+      padding: 4rem 2rem;
+      animation: slideIn 0.5s ease both;
+    }
+    #success-screen.show { display: block; }
+    .success-icon {
+      width: 80px; height: 80px; border-radius: 50%;
+      background: #edf7f1; border: 3px solid var(--success);
+      display: flex; align-items: center; justify-content: center;
+      font-size: 2.2rem; margin: 0 auto 1.5rem;
+    }
+    #success-screen h2 {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 2rem; font-weight: 600; color: var(--black);
+      margin-bottom: 0.8rem;
+    }
+    #success-screen p { font-size: 0.88rem; color: var(--gray-text); line-height: 1.75; max-width: 440px; margin: 0 auto 2rem; }
+    .btn-download {
+      display: inline-flex; align-items: center; gap: 0.6rem;
+      padding: 0.9rem 2rem; background: var(--black); color: var(--white);
+      border-radius: 4px; text-decoration: none;
+      font-size: 0.72rem; font-weight: 700; letter-spacing: 0.15em;
+      text-transform: uppercase; cursor: pointer; border: none;
+      transition: background 0.2s;
+    }
+    .btn-download:hover { background: var(--rose-dark); }
+
+    /* ── FOOTER ── */
+    .page-footer {
+      text-align: center; padding: 2rem;
+      font-size: 0.7rem; color: var(--gray-text); letter-spacing: 0.05em;
+    }
+
+    /* ── RESPONSIVE ── */
+    @media (max-width: 600px) {
+      .fields-grid.cols-2,
+      .fields-grid.cols-3 { grid-template-columns: 1fr; }
+      .form-section { padding: 1.6rem; }
+      .step-label { display: none; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- HEADER -->
+  <div class="page-header">
+    <div class="header-eyebrow">Formulário de Onboarding</div>
+    <h1 class="header-title">Informações para o <span>Site</span></h1>
+    <p class="header-sub">
+      Olá, Dra. Geise! Preencha os campos abaixo com as informações que serão inseridas em seu site profissional. Fique à vontade para pular itens que não se aplicam.
+    </p>
+    <div class="header-divider"></div>
+  </div>
+
+  <!-- PROGRESS -->
+  <div class="progress-wrap">
+    <div class="progress-inner">
+      <div class="progress-steps" id="progressSteps">
+        <!-- rendered by JS -->
+      </div>
+    </div>
+  </div>
+
+  <!-- FORM -->
+  <div class="form-wrapper">
+
+    <!-- SECTION 1: DADOS PESSOAIS & PROFISSIONAIS -->
+    <div class="form-section active" data-section="1">
+      <div class="section-header">
+        <div class="section-icon">👩‍⚖️</div>
+        <div class="section-meta">
+          <div class="section-num">Seção 01</div>
+          <h2>Dados Pessoais & Profissionais</h2>
+          <p>Informações que irão aparecer na seção "Sobre" do site.</p>
+        </div>
+      </div>
+      <div class="fields-grid cols-2">
+        <div class="field">
+          <label>Nome Completo</label>
+          <input type="text" id="nome" placeholder="Ex: Geise Melo" />
+        </div>
+        <div class="field">
+          <label>Nome para o Site <span class="label-hint">(como deve aparecer)</span></label>
+          <input type="text" id="nomesite" placeholder="Ex: Dra. Geise Melo" />
+        </div>
+        <div class="field">
+          <label>Número OAB</label>
+          <input type="text" id="oab" placeholder="Ex: OAB/SP 123.456" />
+        </div>
+        <div class="field">
+          <label>Tempo de Atuação</label>
+          <input type="text" id="atuacao" placeholder="Ex: 10 anos de experiência" />
+        </div>
+        <div class="field field-full">
+          <label>Mini Biografia <span class="label-hint">(aparece na seção "Sobre")</span></label>
+          <div class="char-wrap">
+            <textarea class="bio" id="bio" maxlength="600" placeholder="Conte brevemente sua trajetória, formação, valores e o que a motiva como advogada..." oninput="updateCount('bio','bioCount')"></textarea>
+            <span class="char-count"><span id="bioCount">0</span>/600</span>
+          </div>
+        </div>
+        <div class="field field-full">
+          <label>Frase / Slogan <span class="label-hint">(opcional — ex: "Defendendo seus direitos com excelência")</span></label>
+          <input type="text" id="slogan" placeholder="Escreva uma frase que represente seu escritório" />
+        </div>
+      </div>
+      <div class="nav-buttons">
+        <span class="step-counter">Passo 1 de 5</span>
+        <button class="btn-next" onclick="goTo(2)">Próximo ›</button>
+      </div>
+    </div>
+
+    <!-- SECTION 2: FOTO E IMAGENS -->
+    <div class="form-section" data-section="2">
+      <div class="section-header">
+        <div class="section-icon">📸</div>
+        <div class="section-meta">
+          <div class="section-num">Seção 02</div>
+          <h2>Foto & Imagens</h2>
+          <p>Envie as fotos que serão usadas no site. Prefira imagens em alta resolução (mínimo 800×800px).</p>
+        </div>
+      </div>
+      <div class="fields-grid">
+        <div class="field">
+          <label>Foto Principal — Seção "Sobre" <span class="label-hint">(retrato profissional, vertical)</span></label>
+          <div class="upload-area" id="uploadSobre">
+            <input type="file" accept="image/*" onchange="previewImg(this,'prevSobre','prevSobreImg','prevSobreName')"/>
+            <div class="upload-icon">🖼️</div>
+            <div class="upload-title">Clique ou arraste a foto aqui</div>
+            <div class="upload-hint">JPG, PNG ou WEBP · Máx. 10 MB</div>
+          </div>
+          <div class="upload-preview" id="prevSobre">
+            <img id="prevSobreImg" src="" alt="preview"/>
+            <span id="prevSobreName"></span>
+          </div>
+        </div>
+        <div class="field">
+          <label>Foto do Escritório <span class="label-hint">(opcional — fachada ou sala de reunião)</span></label>
+          <div class="upload-area" id="uploadEsc">
+            <input type="file" accept="image/*" onchange="previewImg(this,'prevEsc','prevEscImg','prevEscName')"/>
+            <div class="upload-icon">🏛️</div>
+            <div class="upload-title">Clique ou arraste a foto aqui</div>
+            <div class="upload-hint">JPG, PNG ou WEBP · Máx. 10 MB</div>
+          </div>
+          <div class="upload-preview" id="prevEsc">
+            <img id="prevEscImg" src="" alt="preview"/>
+            <span id="prevEscName"></span>
+          </div>
+        </div>
+        <div class="field">
+          <label>Observações sobre as fotos <span class="label-hint">(opcional)</span></label>
+          <textarea placeholder="Ex: 'A foto da esquerda é a mais recente', 'Prefiro usar a foto sem fundo' etc." rows="3"></textarea>
+        </div>
+      </div>
+      <div class="nav-buttons">
+        <button class="btn-prev" onclick="goTo(1)">‹ Anterior</button>
+        <span class="step-counter">Passo 2 de 5</span>
+        <button class="btn-next" onclick="goTo(3)">Próximo ›</button>
+      </div>
+    </div>
+
+    <!-- SECTION 3: CONTATOS E LOCALIZAÇÃO -->
+    <div class="form-section" data-section="3">
+      <div class="section-header">
+        <div class="section-icon">📍</div>
+        <div class="section-meta">
+          <div class="section-num">Seção 03</div>
+          <h2>Contatos & Localização</h2>
+          <p>Estas informações aparecerão na seção "Contato" do site.</p>
+        </div>
+      </div>
+      <div class="fields-grid cols-2">
+        <div class="field">
+          <label>WhatsApp Principal</label>
+          <input type="tel" id="whatsapp" placeholder="(11) 99999-9999" />
+        </div>
+        <div class="field">
+          <label>Telefone Fixo <span class="label-hint">(opcional)</span></label>
+          <input type="tel" placeholder="(11) 3333-3333" />
+        </div>
+        <div class="field">
+          <label>E-mail de Contato</label>
+          <input type="email" placeholder="contato@geiseadvocacia.com.br" />
+        </div>
+        <div class="field">
+          <label>E-mail Alternativo <span class="label-hint">(opcional)</span></label>
+          <input type="email" placeholder="geise@geiseadvocacia.com.br" />
+        </div>
+        <div class="field field-full">
+          <label>Endereço Completo</label>
+          <input type="text" placeholder="Ex: Av. Paulista, 1000 – Sala 301" />
+        </div>
+        <div class="field">
+          <label>Bairro</label>
+          <input type="text" placeholder="Ex: Bela Vista" />
+        </div>
+        <div class="field">
+          <label>Cidade / Estado / CEP</label>
+          <input type="text" placeholder="Ex: São Paulo – SP, 01310-100" />
+        </div>
+        <div class="field field-full">
+          <label>Link do Google Maps <span class="label-hint">(opcional — cole o link "Compartilhar" do seu escritório no Maps)</span></label>
+          <input type="url" placeholder="https://maps.google.com/?..." />
+        </div>
+        <div class="field">
+          <label>Horário de Atendimento</label>
+          <input type="text" placeholder="Ex: Segunda a Sexta: 09h às 18h" />
+        </div>
+        <div class="field">
+          <label>Atendimento Online?</label>
+          <select>
+            <option value="">Selecione...</option>
+            <option>Sim, ofereço atendimento online</option>
+            <option>Somente presencial</option>
+            <option>Ambos (presencial e online)</option>
+          </select>
+        </div>
+      </div>
+      <div class="nav-buttons">
+        <button class="btn-prev" onclick="goTo(2)">‹ Anterior</button>
+        <span class="step-counter">Passo 3 de 5</span>
+        <button class="btn-next" onclick="goTo(4)">Próximo ›</button>
+      </div>
+    </div>
+
+    <!-- SECTION 4: ESPECIALIDADES E SERVIÇOS -->
+    <div class="form-section" data-section="4">
+      <div class="section-header">
+        <div class="section-icon">⚖️</div>
+        <div class="section-meta">
+          <div class="section-num">Seção 04</div>
+          <h2>Especialidades & Serviços</h2>
+          <p>Selecione as áreas em que atua e descreva brevemente cada serviço.</p>
+        </div>
+      </div>
+      <div class="fields-grid">
+        <div class="field">
+          <label>Áreas de Atuação <span class="label-hint">(selecione todas que se aplicam)</span></label>
+          <div class="tags-wrap">
+            <input class="tag-check" type="checkbox" id="tCivil" name="areas" value="Direito Civil"/>
+            <label class="tag-label" for="tCivil">⚖️ Direito Civil</label>
+            <input class="tag-check" type="checkbox" id="tTrab" name="areas" value="Direito Trabalhista"/>
+            <label class="tag-label" for="tTrab">🔨 Direito Trabalhista</label>
+            <input class="tag-check" type="checkbox" id="tCrim" name="areas" value="Direito Criminal"/>
+            <label class="tag-label" for="tCrim">🛡️ Direito Criminal</label>
+            <input class="tag-check" type="checkbox" id="tFam" name="areas" value="Direito de Família"/>
+            <label class="tag-label" for="tFam">👨‍👩‍👧 Direito de Família</label>
+            <input class="tag-check" type="checkbox" id="tPrev" name="areas" value="Direito Previdenciário"/>
+            <label class="tag-label" for="tPrev">📋 Direito Previdenciário</label>
+            <input class="tag-check" type="checkbox" id="tEmp" name="areas" value="Direito Empresarial"/>
+            <label class="tag-label" for="tEmp">🏢 Direito Empresarial</label>
+            <input class="tag-check" type="checkbox" id="tCons" name="areas" value="Direito do Consumidor"/>
+            <label class="tag-label" for="tCons">🛒 Direito do Consumidor</label>
+            <input class="tag-check" type="checkbox" id="tImob" name="areas" value="Direito Imobiliário"/>
+            <label class="tag-label" for="tImob">🏠 Direito Imobiliário</label>
+            <input class="tag-check" type="checkbox" id="tTrib" name="areas" value="Direito Tributário"/>
+            <label class="tag-label" for="tTrib">💼 Direito Tributário</label>
+            <input class="tag-check" type="checkbox" id="tOut" name="areas" value="Outra"/>
+            <label class="tag-label" for="tOut">+ Outra</label>
+          </div>
+        </div>
+        <div class="field">
+          <label>Outras Especialidades <span class="label-hint">(se selecionou "Outra" acima)</span></label>
+          <input type="text" placeholder="Ex: Direito Ambiental, Direito Digital..." />
+        </div>
+        <div class="field">
+          <label>Descrição — Serviço Principal <span class="label-hint">(aprox. 2–3 linhas para o card no site)</span></label>
+          <textarea placeholder="Descreva o serviço que gostaria de destacar como principal..." rows="3"></textarea>
+        </div>
+        <div class="field">
+          <label>Descrição — Serviço Secundário <span class="label-hint">(opcional)</span></label>
+          <textarea placeholder="Descreva outro serviço importante..." rows="3"></textarea>
+        </div>
+        <div class="field">
+          <label>Descrição — Serviço Terciário <span class="label-hint">(opcional)</span></label>
+          <textarea placeholder="Mais um serviço se desejar..." rows="3"></textarea>
+        </div>
+        <div class="field">
+          <label>Diferenciais do Escritório <span class="label-hint">(o que te diferencia da concorrência?)</span></label>
+          <textarea placeholder="Ex: Atendimento personalizado, sigilo absoluto, respostas em até 24h..." rows="3"></textarea>
+        </div>
+      </div>
+      <div class="nav-buttons">
+        <button class="btn-prev" onclick="goTo(3)">‹ Anterior</button>
+        <span class="step-counter">Passo 4 de 5</span>
+        <button class="btn-next" onclick="goTo(5)">Próximo ›</button>
+      </div>
+    </div>
+
+    <!-- SECTION 5: REDES SOCIAIS & PREFERÊNCIAS -->
+    <div class="form-section" data-section="5">
+      <div class="section-header">
+        <div class="section-icon">🌐</div>
+        <div class="section-meta">
+          <div class="section-num">Seção 05</div>
+          <h2>Redes Sociais & Preferências Finais</h2>
+          <p>Links para suas redes e observações gerais sobre o site.</p>
+        </div>
+      </div>
+      <div class="fields-grid">
+        <div class="field">
+          <label>Instagram</label>
+          <div class="social-row">
+            <div class="social-icon">📷</div>
+            <input type="url" placeholder="https://instagram.com/geisemelo.adv" />
+          </div>
+        </div>
+        <div class="field">
+          <label>LinkedIn</label>
+          <div class="social-row">
+            <div class="social-icon">💼</div>
+            <input type="url" placeholder="https://linkedin.com/in/geisemelo" />
+          </div>
+        </div>
+        <div class="field">
+          <label>Facebook <span class="label-hint">(opcional)</span></label>
+          <div class="social-row">
+            <div class="social-icon">👍</div>
+            <input type="url" placeholder="https://facebook.com/geisemelo.adv" />
+          </div>
+        </div>
+        <div class="field">
+          <label>TikTok <span class="label-hint">(opcional)</span></label>
+          <div class="social-row">
+            <div class="social-icon">🎵</div>
+            <input type="url" placeholder="https://tiktok.com/@geisemelo.adv" />
+          </div>
+        </div>
+        <div class="field">
+          <label>Website / Domínio Desejado <span class="label-hint">(se já tiver ou quiser)</span></label>
+          <input type="text" placeholder="Ex: www.geisemelo.adv.br" />
+        </div>
+        <div class="field">
+          <label>Cores ou Estilo Preferido <span class="label-hint">(se quiser alterar algo no visual)</span></label>
+          <input type="text" placeholder="Ex: gostei das cores, mas prefiro o fundo mais claro" />
+        </div>
+        <div class="field">
+          <label>Depoimentos de Clientes <span class="label-hint">(opcional — copie e cole até 3 depoimentos)</span></label>
+          <textarea rows="5" placeholder="&quot;Atendimento excelente e resultado surpreendente!&quot; — João S.&#10;&#10;&quot;A Dra. Geise resolveu meu caso com muita dedicação.&quot; — Maria L."></textarea>
+        </div>
+        <div class="field">
+          <label>Informações Adicionais <span class="label-hint">(qualquer outro conteúdo que deseja no site)</span></label>
+          <textarea rows="4" placeholder="Premiações, publicações, formações, cursos, parcerias, etc."></textarea>
+        </div>
+        <div class="field">
+          <label>Observações Gerais <span class="label-hint">(dúvidas, pedidos especiais, prazo...)</span></label>
+          <textarea rows="3" placeholder="Escreva aqui qualquer observação importante para o desenvolvedor do site."></textarea>
+        </div>
+      </div>
+      <div class="nav-buttons">
+        <button class="btn-prev" onclick="goTo(4)">‹ Anterior</button>
+        <span class="step-counter">Passo 5 de 5</span>
+        <button class="btn-finish" onclick="finish()">✓ Concluir & Baixar</button>
+      </div>
+    </div>
+
+    <!-- SUCCESS -->
+    <div id="success-screen">
+      <div class="success-icon">✅</div>
+      <h2>Formulário Concluído!</h2>
+      <p>Obrigada, Dra. Geise! Suas informações foram registradas. Clique no botão abaixo para baixar um resumo em texto com todos os dados preenchidos.</p>
+      <button class="btn-download" onclick="downloadSummary()">⬇ Baixar Resumo (.txt)</button>
+    </div>
+
+  </div><!-- /form-wrapper -->
+
+  <div class="page-footer">
+    Formulário criado exclusivamente para Geise Melo Advocacia &nbsp;·&nbsp; Confidencial
+  </div>
+
+  <script>
+    /* ── CONFIG ── */
+    const totalSteps = 5;
+    const stepLabels = ['Dados Pessoais', 'Fotos', 'Contatos', 'Serviços', 'Redes & Extras'];
+    const stepIcons  = ['👩‍⚖️','📸','📍','⚖️','🌐'];
+    let currentStep  = 1;
+
+    /* ── RENDER PROGRESS ── */
+    function renderProgress() {
+      const wrap = document.getElementById('progressSteps');
+      wrap.innerHTML = '';
+      for (let i = 1; i <= totalSteps; i++) {
+        // dot
+        const item = document.createElement('div');
+        item.className = 'step-item';
+        item.onclick = () => goTo(i);
+
+        const dot = document.createElement('div');
+        dot.className = 'step-dot' + (i < currentStep ? ' done' : i === currentStep ? ' active' : '');
+        dot.innerHTML = i < currentStep ? '' : `<span>${i}</span>`;
+
+        const lbl = document.createElement('div');
+        lbl.className = 'step-label' + (i === currentStep ? ' active' : '');
+        lbl.textContent = stepLabels[i-1];
+
+        item.appendChild(dot);
+        item.appendChild(lbl);
+        wrap.appendChild(item);
+
+        // line between steps
+        if (i < totalSteps) {
+          const line = document.createElement('div');
+          line.className = 'step-line' + (i < currentStep ? ' done' : '');
+          wrap.appendChild(line);
+        }
+      }
+    }
+
+    /* ── NAVIGATE ── */
+    function goTo(n) {
+      if (n < 1 || n > totalSteps) return;
+      document.querySelectorAll('.form-section').forEach(s => s.classList.remove('active'));
+      const target = document.querySelector(`[data-section="${n}"]`);
+      if (target) { target.classList.add('active'); }
+      currentStep = n;
+      renderProgress();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    /* ── FINISH ── */
+    function finish() {
+      document.querySelectorAll('.form-section').forEach(s => s.classList.remove('active'));
+      document.getElementById('success-screen').classList.add('show');
+      // mark all steps done
+      currentStep = totalSteps + 1;
+      renderProgress();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    /* ── CHAR COUNTER ── */
+    function updateCount(textareaId, counterId) {
+      const ta = document.getElementById(textareaId);
+      document.getElementById(counterId).textContent = ta.value.length;
+    }
+
+    /* ── IMAGE PREVIEW ── */
+    function previewImg(input, wrapId, imgId, nameId) {
+      const file = input.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = e => {
+        document.getElementById(imgId).src = e.target.result;
+        document.getElementById(nameId).textContent = file.name;
+        document.getElementById(wrapId).classList.add('show');
+      };
+      reader.readAsDataURL(file);
+    }
+
+    /* ── DOWNLOAD SUMMARY ── */
+    function downloadSummary() {
+      const get = id => (document.getElementById(id) || {value:''}).value.trim() || '—';
+      const areas = [...document.querySelectorAll('input[name="areas"]:checked')].map(c => c.value).join(', ') || '—';
+
+      const lines = [
+        '═══════════════════════════════════════════',
+        '   RESUMO DO FORMULÁRIO — GEISE MELO ADVOCACIA',
+        '═══════════════════════════════════════════',
+        '',
+        '── DADOS PESSOAIS & PROFISSIONAIS ──────────',
+        `Nome Completo      : ${get('nome')}`,
+        `Nome para o Site   : ${get('nomesite')}`,
+        `Número OAB         : ${get('oab')}`,
+        `Tempo de Atuação   : ${get('atuacao')}`,
+        `Slogan             : ${get('slogan')}`,
+        '',
+        `Mini Biografia:`,
+        get('bio'),
+        '',
+        '── CONTATOS & LOCALIZAÇÃO ──────────────────',
+        `WhatsApp           : ${get('whatsapp')}`,
+        '',
+        '── ESPECIALIDADES ──────────────────────────',
+        `Áreas selecionadas : ${areas}`,
+        '',
+        '═══════════════════════════════════════════',
+        'Gerado em: ' + new Date().toLocaleString('pt-BR'),
+        '═══════════════════════════════════════════',
+      ];
+
+      const blob = new Blob([lines.join('\n')], { type: 'text/plain;charset=utf-8' });
+      const url  = URL.createObjectURL(blob);
+      const a    = document.createElement('a');
+      a.href     = url;
+      a.download = 'geise-melo-formulario.txt';
+      a.click();
+      URL.revokeObjectURL(url);
+    }
+
+    /* ── INIT ── */
+    renderProgress();
+  </script>
+</body>
+</html>
